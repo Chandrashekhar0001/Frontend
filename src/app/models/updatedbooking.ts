@@ -1,7 +1,7 @@
 export class UpdatedBooking{
-    bookingId?:number;
-    vehicleNo?:number;
+    bookingId?:string;
+    vehicleNo?:string;
     vehicleType?:string
     serviceType?:string;
-    serviceDate?:Date;
+    serviceDate?:string;
 }

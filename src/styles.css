@@ -1,32 +1,32 @@
 /* Global app background and base typography */
-:root{
-	--app-bg-1: #0f172a; /* deep navy */
-	--app-bg-2: #0ea5a4; /* teal */
+:root {
+	--app-bg-1: #0f172a;
+	--app-bg-2: #0ea5a4;
 	--app-accent: #60a5fa;
-	--base-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+	--base-font: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
 }
 
-html,body{height:100%}
-body{
-	margin:0;
-	font-family:var(--base-font);
-	color:#0f172a;
-	/* soft angled gradient */
-	background: linear-gradient(120deg, var(--app-bg-1) 0%, #083344 30%, #05636b 60%, #06b6d4 100%);
-	background-attachment: fixed;
+html, body {
+	height: 100%;
+	min-height: 100vh;
 }
 
-/* subtle diagonal stripes overlay using repeating-linear-gradient */
-body::before{
-	content: "";
-	position:fixed;
-	inset:0;
-	pointer-events:none;
-	background-image: repeating-linear-gradient(45deg, rgba(255,255,255,0.02) 0 1px, transparent 1px 14px);
-	mix-blend-mode: overlay;
-	z-index:0;
+body {
+	margin: 0;
+	font-family: var(--base-font);
+	color: #f3f4f6;
+	background-color: #080c18;
+
+	/* Image pinned at top, fading into the solid dark bg */
+	background-image:
+		linear-gradient(to bottom,
+			transparent 0%,
+			transparent 35%,
+			rgba(8, 12, 24, 0.6) 55%,
+			#080c18 75%
+		),
+		url('app/assets/backgroundimage.png');
+	background-repeat: no-repeat;
+	background-position: top center;
+	background-size: 100% auto;
 }
-
-/* ensure app containers stack above the decorative overlay */
-.container, .booking-card, .table{position:relative;z-index:1}
-

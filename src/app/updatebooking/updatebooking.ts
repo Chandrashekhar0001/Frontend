@@ -1,7 +1,8 @@
 import { HttpClient,HttpHeaders } from '@angular/common/http';
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import{ UpdatedBooking } from '../models/updatedbooking';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-updatebooking',
@@ -9,17 +10,30 @@ import{ UpdatedBooking } from '../models/updatedbooking';
   templateUrl: './updatebooking.html',
   styleUrl: './updatebooking.css',
 })
-export class Updatebooking {
+export class Updatebooking implements OnInit {
   update:UpdatedBooking=new UpdatedBooking();
 
-  constructor(private client:HttpClient){
+  constructor(private client:HttpClient, private route: ActivatedRoute){
 
   }
   token = localStorage.getItem("token");
 
   headers = new HttpHeaders({'Authorization': `bearer ${this.token}`});
 
+  ngOnInit(): void {
+    const bookingId = this.route.snapshot.queryParamMap.get('bookingId');
+
+    if (bookingId) {
+      this.update.bookingId = bookingId;
+    }
+  }
+
   updateBooking(){
+    if (!this.update.bookingId) {
+      alert("Please select a booking from My Bookings first");
+      return;
+    }
+
     this.client.patch("http://localhost:5167/api/Bookings/update-booking",this.update,{headers: this.headers}).subscribe({
       next:() => {alert("Booking updated Successfully")},
       error:() => {alert("Booking not found or Duplicate ")}
