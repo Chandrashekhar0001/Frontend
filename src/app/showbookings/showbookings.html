@@ -1,0 +1,42 @@
+<div class="container">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Booking ID</th>
+                <th>Vehicle No.</th>
+                <th>Vehicle Type</th>
+                <th>Service Center ID</th>
+                <th>Service Type</th>
+                <th>Service Date</th>
+                <th>Status</th>
+                <th>Created Date</th>
+            </tr>
+        </thead>
+        
+        @for (b of bookings;track b.bookingId){
+        <tbody>
+            <tr> 
+                <td>{{b.bookingId}}</td>
+                <td>{{b.vehicleNo}}</td>
+                <td>{{b.vehicleType}}</td>
+                <td>{{b.serviceCenterId}}</td>
+                <td>{{b.serviceType}}</td>
+                <td>{{b.serviceDate | date:'yyyy-MM-dd'}}</td>
+                <td>{{b.status}}</td>
+                <td>{{b.createdDate | date:'yyyy-MM-dd HH:mm'}}</td>
+                
+                <td>
+                    <button routerLink="/updatebooking" 
+                    [disabled]="b.status !== 'Pending'">Update
+                    </button>
+                    <button 
+                    (click)="cancelBooking(b.bookingId)" 
+                    [disabled]="b.status !== 'Pending'">
+                    Cancel
+                    </button>
+                </td>
+            </tr>
+        </tbody>
+        }
+    </table>
+</div>

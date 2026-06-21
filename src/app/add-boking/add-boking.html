@@ -1,0 +1,48 @@
+<div class="booking-card container">
+    <h2 class="title">Create Booking</h2>
+        <div class="form-row">
+            <label class="field">
+                <span class="label-text">Customer Name</span>
+                <input name="customerName" type="text" required [(ngModel)]="booking.customerName" class="input" />
+            </label>
+
+            <label class="field">
+                <span class="label-text">Vehicle Name</span>
+                
+                <select [(ngModel)]="selectedVehicle" (ngModelChange)="onVehicleSelect($event)">
+                    <option value="">Select Vehicle</option>
+                    
+                        @for (v of vehicles;track v.vehicleId){
+                            <option [ngValue]="v">
+                                {{ v.registrationNumber }} - {{ v.make }} {{ v.model }}
+                            </option>
+                        }
+                </select>
+            </label>
+        </div>
+
+        <div class="form-row">
+            <label class="field">
+                <span class="label-text">Vehicle Type</span>
+                <input name="vehicleType" type="text" required [(ngModel)]="booking.vehicleType" class="input" />
+            </label>
+            <label class="field">
+                <span class="label-text">Service Type</span>
+                <input name="serviceType" type="text" required [(ngModel)]="booking.serviceType" class="input" />
+            </label>
+        </div>
+        
+        <div class="form-row">
+            
+            <label class="field">
+                <span class="label-text">Service Date</span>
+                <input name="serviceDate" type="date" required [(ngModel)]="booking.serviceDate" class="input" />
+            </label>
+            
+        </div>
+
+        <div class="actions">
+            <button type="submit" class="btn primary" (click)="createBooking()" [disabled]="">Create</button>
+        </div>
+    
+</div>

@@ -1,0 +1,43 @@
+header.site-header {
+  background: linear-gradient(135deg, #0ea5a4 0%, #2563eb 100%);
+  box-shadow: 0 6px 22px rgba(2,6,23,0.18);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 18px;
+  color: white;
+}
+
+.brand{
+  /* font-weight:700; */
+  font-size: 38px;
+  font-weight: bolder;
+  background: linear-gradient(90deg, #cd0dcd, #a59c1a);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-family:'Courier New', Courier, monospace;
+}
+
+.nav-list{list-style:none;margin:0;padding:0;display:flex;gap:10px;align-items:center}
+.nav-item{margin:0}
+.nav-link{
+  display:inline-flex;
+  padding:8px 12px;
+  border-radius:8px;
+  text-decoration:none;
+  color:rgba(255,255,255,0.9);
+  background:transparent;
+  transition:background .12s ease, transform .08s ease;
+}
+.nav-link:hover{background:rgba(216, 202, 202, 0.87);transform:translateY(-1px)}
+
+
+/* move nav to the right on larger screens */
+nav.nav{margin-left:auto}
+
+@media (max-width:600px){
+  .nav-list{gap:8px}
+  .brand{font-size:16px}
+}
+

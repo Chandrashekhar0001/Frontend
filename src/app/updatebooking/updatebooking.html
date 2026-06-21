@@ -1,0 +1,39 @@
+<div class="update-card container">
+    <div class="card-header">
+        <h2 class="title">Update Booking</h2>
+    </div>
+
+    <form class="booking-form" (ngSubmit)="updateBooking()" #bookingForm="ngForm" novalidate>
+        <div class="form-row">
+            <label class="field">
+                <span class="label-text">Booking Id</span>
+                <input name="bookingId" type="text" required [(ngModel)]="update.bookingId" class="input" />
+            </label>
+
+            <label class="field">
+                <span class="label-text">Vehicle No.</span>
+                <input name="vehicleNo" type="text" required [(ngModel)]="update.vehicleNo" class="input" />
+            </label>
+
+            <label class="field">
+                <span class="label-text">Vehicle Type</span>
+                <input name="vehicleType" type="text" required [(ngModel)]="update.vehicleType" class="input" />
+            </label>
+        </div>
+        <div class="form-row">
+            <label class="field">
+                <span class="label-text">Service Type</span>
+                <input name="serviceType" type="text" required [(ngModel)]="update.serviceType" class="input" />
+            </label>
+
+            <label class="field">
+                <span class="label-text">Service Date</span>
+                <input name="serviceDate" type="date" required [(ngModel)]="update.serviceDate" class="input" />
+            </label>
+        </div>
+
+        <div class="actions center">
+            <button type="submit" class="btn primary btn-update" [disabled]="bookingForm.invalid">Update</button>
+        </div>
+    </form>
+</div>
